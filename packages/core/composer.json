@@ -1,0 +1,31 @@
+{
+  "name": "your-vendor/laravel-ops-core",
+  "description": "Framework-level monitoring engine for Filament Ops.",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": "^8.2",
+    "illuminate/console": "^11.28 || ^12.0 || ^13.0",
+    "illuminate/contracts": "^11.28 || ^12.0 || ^13.0",
+    "illuminate/support": "^11.28 || ^12.0 || ^13.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "YourVendor\\LaravelOpsCore\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "YourVendor\\LaravelOpsCore\\LaravelOpsCoreServiceProvider"
+      ]
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "YourVendor\\LaravelOpsCore\\Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

@@ -1,0 +1,44 @@
+{
+  "name": "filament-ops/monorepo",
+  "description": "Monorepo for Filament Ops Laravel monitoring packages.",
+  "type": "project",
+  "license": "MIT",
+  "private": true,
+  "repositories": [
+    {
+      "type": "path",
+      "url": "packages/core",
+      "options": {
+        "symlink": true,
+        "versions": {
+          "your-vendor/laravel-ops-core": "0.1.x-dev"
+        }
+      }
+    },
+    {
+      "type": "path",
+      "url": "packages/filament",
+      "options": {
+        "symlink": true,
+        "versions": {
+          "your-vendor/filament-ops": "0.1.x-dev"
+        }
+      }
+    }
+  ],
+  "require": {
+    "your-vendor/laravel-ops-core": "0.1.x-dev",
+    "your-vendor/filament-ops": "0.1.x-dev"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {}
+  },
+  "scripts": {
+    "validate": "composer validate --strict",
+    "test": "pest",
+    "format": "pint"
+  }
+}
