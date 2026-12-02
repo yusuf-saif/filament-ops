@@ -61,3 +61,14 @@ This is the initial repository skeleton, not a production-ready monitoring syste
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Project handbook
+
+- [Product direction](DIRECTION.md)
+- [Documentation index](docs/INDEX.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Technical decisions](docs/DECISIONS.md)
+- [Development guide](docs/DEVELOPMENT.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Testing strategy](docs/TESTING.md)
+- [Security model](docs/SECURITY-MODEL.md)
