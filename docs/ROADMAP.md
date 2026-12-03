@@ -8,13 +8,13 @@
 
 **Outcome:** A reproducible development environment and automated quality checks.
 
-- [ ] Confirm Composer vendor, PHP namespace and package names.
-- [ ] Replace all scaffold placeholders.
-- [ ] Validate package manifests and local path repositories.
-- [ ] Add Pest and Orchestra Testbench.
+- [x] Confirm Composer vendor, PHP namespace and package names.
+- [x] Replace all scaffold placeholders.
+- [x] Validate package manifests and local path repositories.
+- [x] Add Pest and Orchestra Testbench.
 - [ ] Add formatting and static analysis commands.
-- [ ] Configure GitHub Actions for supported PHP/Laravel combinations.
-- [ ] Add package-level test directories and a minimal test application.
+- [x] Configure GitHub Actions for supported PHP/Laravel combinations.
+- [x] Add package-level test directories and a minimal test application.
 
 **Exit criteria:** A clean checkout can install dependencies and run the test suite in CI.
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace YourVendor\LaravelOpsCore\Enums;
+namespace YusufSaif\LaravelOpsCore\Enums;
 
 enum HealthStatus: string
 {

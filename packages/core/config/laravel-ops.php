@@ -12,6 +12,8 @@ return [
     */
     'enabled' => env('LARAVEL_OPS_ENABLED', true),
 
+    'connection' => env('LARAVEL_OPS_DB_CONNECTION', null),
+
     'checks' => [
         // Register built-in and application-specific checks here.
     ],

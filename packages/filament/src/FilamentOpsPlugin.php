@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace YourVendor\FilamentOps;
+namespace YusufSaif\FilamentOps;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
@@ -11,7 +11,7 @@ final class FilamentOpsPlugin implements Plugin
 {
     public static function make(): static
     {
-        return app(static::class);
+        return app(self::class);
     }
 
     public function getId(): string

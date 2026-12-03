@@ -2,19 +2,18 @@
 
 declare(strict_types=1);
 
-namespace YourVendor\LaravelOpsCore\Runner;
+namespace YusufSaif\LaravelOpsCore\Runner;
 
 use Throwable;
-use YourVendor\LaravelOpsCore\Contracts\HealthCheck;
-use YourVendor\LaravelOpsCore\DTO\CheckResult;
-use YourVendor\LaravelOpsCore\Registry\HealthCheckRegistry;
+use YusufSaif\LaravelOpsCore\Contracts\HealthCheck;
+use YusufSaif\LaravelOpsCore\DTO\CheckResult;
+use YusufSaif\LaravelOpsCore\Registry\HealthCheckRegistry;
 
 final class HealthCheckRunner
 {
     public function __construct(
         private readonly HealthCheckRegistry $registry,
-    ) {
-    }
+    ) {}
 
     /**
      * Run all registered checks.
@@ -49,7 +48,7 @@ final class HealthCheckRunner
                 message: $result->message,
                 durationMs: $durationMs,
                 metadata: $result->metadata,
-                checkedAt: $result->checkedAt,
+                checkedAt: $result->checkedAt ?? now()->toImmutable(),
             );
         } catch (Throwable $exception) {
             $durationMs = (hrtime(true) - $startedAt) / 1_000_000;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace YourVendor\LaravelOpsCore\Contracts;
+namespace YusufSaif\LaravelOpsCore\Contracts;
 
-use YourVendor\LaravelOpsCore\DTO\CheckResult;
+use YusufSaif\LaravelOpsCore\DTO\CheckResult;
 
 interface HealthCheck
 {

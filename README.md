@@ -24,7 +24,7 @@ The exact Laravel/PHP support matrix must be verified in CI before each release.
 
 ## Local development
 
-1. Replace `your-vendor` in both package manifests and the root `composer.json` with your Packagist vendor name.
+1. Replace `yusuf-saif` in both package manifests and the root `composer.json` with your Packagist vendor name.
 2. Run `composer install`.
 3. Add package tests and a Laravel Workbench/Testbench application.
 4. Run `composer validate --strict`.
@@ -33,14 +33,14 @@ The exact Laravel/PHP support matrix must be verified in CI before each release.
 ## Package installation (after publication)
 
 ```bash
-composer require your-vendor/laravel-ops-core
-composer require your-vendor/filament-ops
+composer require yusuf-saif/laravel-ops-core
+composer require yusuf-saif/filament-ops
 ```
 
 Register the plugin on the desired Filament panel:
 
 ```php
-use YourVendor\FilamentOps\FilamentOpsPlugin;
+use YusufSaif\FilamentOps\FilamentOpsPlugin;
 
 public function panel(\\Filament\Panel $panel): \\Filament\Panel
 {
@@ -51,7 +51,7 @@ public function panel(\\Filament\Panel $panel): \\Filament\Panel
 Publish configuration:
 
 ```bash
-php artisan vendor:publish --tag=filament-ops-config
+php artisan vendor:publish --tag=laravel-ops-config
 ```
 
 ## Current implementation status

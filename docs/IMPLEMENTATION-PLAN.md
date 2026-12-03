@@ -2,14 +2,14 @@
 
 ## Phase 0: Repository setup
 
-- [ ] Confirm GitHub organization and Composer vendor name.
-- [ ] Replace `your-vendor` and `YourVendor` placeholders.
+- [x] Confirm GitHub organization and Composer vendor name.
+- [x] Replace `your-vendor` and `YourVendor` placeholders.
 - [ ] Confirm package names are available on Packagist.
-- [ ] Add MIT copyright holder.
-- [ ] Add contribution guide and security policy.
-- [ ] Add Laravel Workbench or Orchestra Testbench test harness.
+- [x] Add MIT copyright holder.
+- [x] Add contribution guide and security policy.
+- [x] Add Laravel Workbench or Orchestra Testbench test harness.
 - [ ] Add Pest/PHPUnit, Pint, PHPStan/Larastan.
-- [ ] Add CI matrix for Filament 4 and Filament 5.
+- [x] Add CI matrix for Filament 4 and Filament 5.
 
 ## Phase 1: Core contracts
 

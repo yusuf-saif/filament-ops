@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace YourVendor\LaravelOpsCore\DTO;
+namespace YusufSaif\LaravelOpsCore\DTO;
 
 use DateTimeImmutable;
-use YourVendor\LaravelOpsCore\Enums\HealthStatus;
+use YusufSaif\LaravelOpsCore\Enums\HealthStatus;
 
 final readonly class CheckResult
 {
     /**
-     * @param array<string, scalar|null> $metadata
+     * @param  array<string, scalar|null>  $metadata
      */
     public function __construct(
         public HealthStatus $status,
@@ -18,11 +18,10 @@ final readonly class CheckResult
         public float $durationMs = 0,
         public array $metadata = [],
         public ?DateTimeImmutable $checkedAt = null,
-    ) {
-    }
+    ) {}
 
     /**
-     * @param array<string, scalar|null> $metadata
+     * @param  array<string, scalar|null>  $metadata
      */
     public static function healthy(
         string $message,
@@ -34,12 +33,12 @@ final readonly class CheckResult
             message: $message,
             durationMs: $durationMs,
             metadata: $metadata,
-            checkedAt: new DateTimeImmutable(),
+            checkedAt: new DateTimeImmutable,
         );
     }
 
     /**
-     * @param array<string, scalar|null> $metadata
+     * @param  array<string, scalar|null>  $metadata
      */
     public static function warning(
         string $message,
@@ -51,12 +50,12 @@ final readonly class CheckResult
             message: $message,
             durationMs: $durationMs,
             metadata: $metadata,
-            checkedAt: new DateTimeImmutable(),
+            checkedAt: new DateTimeImmutable,
         );
     }
 
     /**
-     * @param array<string, scalar|null> $metadata
+     * @param  array<string, scalar|null>  $metadata
      */
     public static function failed(
         string $message,
@@ -68,7 +67,7 @@ final readonly class CheckResult
             message: $message,
             durationMs: $durationMs,
             metadata: $metadata,
-            checkedAt: new DateTimeImmutable(),
+            checkedAt: new DateTimeImmutable,
         );
     }
 
@@ -77,7 +76,7 @@ final readonly class CheckResult
         return new self(
             status: HealthStatus::Unknown,
             message: $message,
-            checkedAt: new DateTimeImmutable(),
+            checkedAt: new DateTimeImmutable,
         );
     }
 }

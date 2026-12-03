@@ -1,5 +1,5 @@
 {
-  "name": "your-vendor/laravel-ops-core",
+  "name": "yusuf-saif/laravel-ops-core",
   "description": "Framework-level monitoring engine for Filament Ops.",
   "type": "library",
   "license": "MIT",
@@ -11,19 +11,19 @@
   },
   "autoload": {
     "psr-4": {
-      "YourVendor\\LaravelOpsCore\\": "src/"
+      "YusufSaif\\LaravelOpsCore\\": "src/"
     }
   },
   "extra": {
     "laravel": {
       "providers": [
-        "YourVendor\\LaravelOpsCore\\LaravelOpsCoreServiceProvider"
+        "YusufSaif\\LaravelOpsCore\\LaravelOpsCoreServiceProvider"
       ]
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "YourVendor\\LaravelOpsCore\\Tests\\": "tests/"
+      "YusufSaif\\LaravelOpsCore\\Tests\\": "tests/"
     }
   },
   "minimum-stability": "stable",

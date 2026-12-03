@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace YourVendor\FilamentOps;
+namespace YusufSaif\FilamentOps;
 
 use Illuminate\Support\ServiceProvider;
 

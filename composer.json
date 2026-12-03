@@ -3,7 +3,6 @@
   "description": "Monorepo for Filament Ops Laravel monitoring packages.",
   "type": "project",
   "license": "MIT",
-  "private": true,
   "repositories": [
     {
       "type": "path",
@@ -11,7 +10,7 @@
       "options": {
         "symlink": true,
         "versions": {
-          "your-vendor/laravel-ops-core": "0.1.x-dev"
+          "yusuf-saif/laravel-ops-core": "0.1.x-dev"
         }
       }
     },
@@ -21,20 +20,27 @@
       "options": {
         "symlink": true,
         "versions": {
-          "your-vendor/filament-ops": "0.1.x-dev"
+          "yusuf-saif/filament-ops": "0.1.x-dev"
         }
       }
     }
   ],
   "require": {
-    "your-vendor/laravel-ops-core": "0.1.x-dev",
-    "your-vendor/filament-ops": "0.1.x-dev"
+    "yusuf-saif/laravel-ops-core": "0.1.x-dev",
+    "yusuf-saif/filament-ops": "0.1.x-dev"
+  },
+  "require-dev": {
+    "laravel/pint": "^1.20",
+    "orchestra/testbench": "^9.0 || ^10.0",
+    "pestphp/pest": "^3.0"
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
   "config": {
     "sort-packages": true,
-    "allow-plugins": {}
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    }
   },
   "scripts": {
     "validate": "composer validate --strict",

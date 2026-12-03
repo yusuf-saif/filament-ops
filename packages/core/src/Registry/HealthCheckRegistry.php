@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace YourVendor\LaravelOpsCore\Registry;
+namespace YusufSaif\LaravelOpsCore\Registry;
 
 use InvalidArgumentException;
-use YourVendor\LaravelOpsCore\Contracts\HealthCheck;
+use YusufSaif\LaravelOpsCore\Contracts\HealthCheck;
 
 final class HealthCheckRegistry
 {
@@ -24,7 +24,7 @@ final class HealthCheckRegistry
     }
 
     /**
-     * @param iterable<HealthCheck> $checks
+     * @param  iterable<HealthCheck>  $checks
      */
     public function registerMany(iterable $checks): void
     {
