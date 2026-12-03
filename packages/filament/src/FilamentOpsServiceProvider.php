@@ -10,11 +10,11 @@ final class FilamentOpsServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // Register Filament-specific services here.
+        //
     }
 
     public function boot(): void
     {
-        // The Filament plugin is registered per panel by the application.
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'filament-ops');
     }
 }
