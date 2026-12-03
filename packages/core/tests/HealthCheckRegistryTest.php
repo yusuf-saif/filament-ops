@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use YusufSaif\LaravelOpsCore\Contracts\HealthCheck;
 use YusufSaif\LaravelOpsCore\DTO\CheckResult;
+use YusufSaif\LaravelOpsCore\Exceptions\DuplicateHealthCheckException;
 use YusufSaif\LaravelOpsCore\Registry\HealthCheckRegistry;
 
 function makeFakeCheck(string $id, string $name = 'Fake Check'): HealthCheck
@@ -37,7 +38,7 @@ function makeFakeCheck(string $id, string $name = 'Fake Check'): HealthCheck
     };
 }
 
-it('registers and finds checks in insertion order', function (): void {
+it('registers, looks up, and filters checks in insertion order', function (): void {
     $registry = new HealthCheckRegistry;
     $first = makeFakeCheck('db.primary', 'Primary DB');
     $second = makeFakeCheck('cache.redis', 'Redis');
@@ -45,8 +46,11 @@ it('registers and finds checks in insertion order', function (): void {
     $registry->registerMany([$first, $second]);
 
     expect($registry->count())->toBe(2)
+        ->and($registry->has('db.primary'))->toBeTrue()
+        ->and($registry->has('missing'))->toBeFalse()
+        ->and($registry->get('db.primary'))->toBe($first)
         ->and(array_keys($registry->all()))->toBe(['db.primary', 'cache.redis'])
-        ->and($registry->find('db.primary'))->toBe($first)
+        ->and(array_keys($registry->only(['cache.redis'])))->toBe(['cache.redis'])
         ->and($registry->find('missing'))->toBeNull();
 });
 
@@ -55,14 +59,18 @@ it('rejects empty check IDs', function (): void {
     $registry->register(makeFakeCheck(''));
 })->throws(InvalidArgumentException::class);
 
-it('overwrites when registering a duplicate ID', function (): void {
+it('throws DuplicateHealthCheckException on duplicate ID and allows explicit replace', function (): void {
     $registry = new HealthCheckRegistry;
     $first = makeFakeCheck('db.primary', 'First');
     $second = makeFakeCheck('db.primary', 'Second');
 
     $registry->register($first);
-    $registry->register($second);
+
+    expect(fn () => $registry->register($second))
+        ->toThrow(DuplicateHealthCheckException::class);
+
+    $registry->replace($second);
 
     expect($registry->count())->toBe(1)
-        ->and($registry->find('db.primary'))->toBe($second);
+        ->and($registry->get('db.primary'))->toBe($second);
 });

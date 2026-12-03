@@ -14,6 +14,8 @@ return [
 
     'connection' => env('LARAVEL_OPS_DB_CONNECTION', null),
 
+    'default_timeout_seconds' => env('LARAVEL_OPS_CHECK_TIMEOUT', 5),
+
     'checks' => [
         // Register built-in and application-specific checks here.
     ],

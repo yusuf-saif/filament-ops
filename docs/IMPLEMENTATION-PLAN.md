@@ -13,13 +13,13 @@
 
 ## Phase 1: Core contracts
 
-- [ ] Finalize `HealthCheck` contract.
-- [ ] Finalize `CheckResult` and `HealthStatus`.
-- [ ] Implement registry duplicate-ID policy.
-- [ ] Implement check runner with per-check exception isolation.
-- [ ] Add check execution timeout strategy.
-- [ ] Add tests for healthy, warning, failed, unknown, and thrown exceptions.
-- [ ] Add custom check registration from application configuration.
+- [x] Finalize `HealthCheck` contract.
+- [x] Finalize `CheckResult` and `HealthStatus`.
+- [x] Implement registry duplicate-ID policy.
+- [x] Implement check runner with per-check exception isolation.
+- [x] Add check execution timeout strategy.
+- [x] Add tests for healthy, warning, failed, unknown, and thrown exceptions.
+- [x] Add custom check registration from application configuration.
 
 ## Phase 2: Native checks
 

@@ -22,13 +22,13 @@
 
 **Outcome:** A reliable, testable engine for registering and executing checks.
 
-- [ ] Finalize HealthCheck contract and result schema.
-- [ ] Define duplicate check ID behaviour.
-- [ ] Test all status values and result serialization.
-- [ ] Test registry registration, lookup and enumeration.
-- [ ] Test runner isolation when a check throws.
-- [ ] Define and implement bounded execution strategy.
-- [ ] Support application-defined checks through configuration or registration API.
+- [x] Finalize HealthCheck contract and result schema.
+- [x] Define duplicate check ID behaviour.
+- [x] Test all status values and result serialization.
+- [x] Test registry registration, lookup and enumeration.
+- [x] Test runner isolation when a check throws.
+- [x] Define and implement bounded execution strategy.
+- [x] Support application-defined checks through configuration or registration API.
 
 **Exit criteria:** Core can execute a set of test checks and return predictable normalized results without a Filament dependency.
 
