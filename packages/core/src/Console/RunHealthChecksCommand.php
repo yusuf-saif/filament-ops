@@ -6,6 +6,7 @@ namespace YusufSaif\LaravelOpsCore\Console;
 
 use Illuminate\Console\Command;
 use YusufSaif\LaravelOpsCore\Enums\HealthStatus;
+use YusufSaif\LaravelOpsCore\Incidents\IncidentManager;
 use YusufSaif\LaravelOpsCore\Repositories\CheckRunRepository;
 use YusufSaif\LaravelOpsCore\Runner\HealthCheckRunner;
 
@@ -17,7 +18,7 @@ final class RunHealthChecksCommand extends Command
 
     protected $description = 'Run registered Laravel Ops health checks.';
 
-    public function handle(HealthCheckRunner $runner, CheckRunRepository $repository): int
+    public function handle(HealthCheckRunner $runner, CheckRunRepository $repository, IncidentManager $incidents): int
     {
         /** @var list<string> $onlyIds */
         $onlyIds = array_values(array_filter((array) $this->option('check')));
@@ -31,6 +32,10 @@ final class RunHealthChecksCommand extends Command
 
         if (! $this->option('no-persist')) {
             $repository->storeMany($results);
+
+            foreach ($results as $result) {
+                $incidents->recordCheckResult($result);
+            }
         }
 
         $rows = [];

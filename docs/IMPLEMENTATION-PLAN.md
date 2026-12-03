@@ -34,12 +34,12 @@
 
 ## Phase 3: Incident engine
 
-- [ ] Define incident model and lifecycle.
-- [ ] Create stable incident fingerprinting.
-- [ ] Deduplicate repeated failures.
-- [ ] Record incident events and status transitions.
-- [ ] Add acknowledgement and resolution actions.
-- [ ] Add notification throttling and recovery notifications.
+- [x] Define incident model and lifecycle.
+- [x] Create stable incident fingerprinting.
+- [x] Deduplicate repeated failures.
+- [x] Record incident events and status transitions.
+- [x] Add acknowledgement and resolution actions.
+- [x] Add notification throttling and recovery notifications.
 
 ## Phase 4: Filament adapter
 

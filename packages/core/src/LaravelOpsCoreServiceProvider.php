@@ -14,6 +14,9 @@ use YusufSaif\LaravelOpsCore\Console\PruneOpsHistoryCommand;
 use YusufSaif\LaravelOpsCore\Console\RecordSchedulerHeartbeatCommand;
 use YusufSaif\LaravelOpsCore\Console\RunHealthChecksCommand;
 use YusufSaif\LaravelOpsCore\Contracts\HealthCheck;
+use YusufSaif\LaravelOpsCore\Incidents\FingerprintGenerator;
+use YusufSaif\LaravelOpsCore\Incidents\IncidentManager;
+use YusufSaif\LaravelOpsCore\Notifications\NotificationDispatcher;
 use YusufSaif\LaravelOpsCore\Registry\HealthCheckRegistry;
 use YusufSaif\LaravelOpsCore\Repositories\CheckRunRepository;
 use YusufSaif\LaravelOpsCore\Runner\HealthCheckRunner;
@@ -32,6 +35,9 @@ final class LaravelOpsCoreServiceProvider extends ServiceProvider
         $this->app->singleton(HealthCheckRegistry::class);
         $this->app->singleton(HealthCheckRunner::class);
         $this->app->singleton(CheckRunRepository::class);
+        $this->app->singleton(FingerprintGenerator::class);
+        $this->app->singleton(NotificationDispatcher::class);
+        $this->app->singleton(IncidentManager::class);
         $this->app->singleton(FailedJobCollector::class);
         $this->app->singleton(ExceptionCollector::class);
     }
