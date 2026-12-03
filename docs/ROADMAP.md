@@ -36,13 +36,13 @@
 
 **Outcome:** Operators can see recent application health.
 
-- [ ] Database connectivity check.
-- [ ] Cache read/write check using a safe temporary key and cleanup.
-- [ ] Storage availability check using a temporary file and cleanup.
-- [ ] Queue/failed-job signals with driver-aware behaviour.
-- [ ] Scheduler heartbeat and stale-heartbeat detection.
-- [ ] Persist check runs.
-- [ ] Add retention pruning command.
+- [x] Database connectivity check.
+- [x] Cache read/write check using a safe temporary key and cleanup.
+- [x] Storage availability check using a temporary file and cleanup.
+- [x] Queue/failed-job signals with driver-aware behaviour.
+- [x] Scheduler heartbeat and stale-heartbeat detection.
+- [x] Persist check runs.
+- [x] Add retention pruning command.
 
 **Exit criteria:** Checks run on a schedule, results are persisted, and old history is pruned safely.
 

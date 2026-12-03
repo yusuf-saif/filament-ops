@@ -4,9 +4,18 @@ declare(strict_types=1);
 
 namespace YusufSaif\LaravelOpsCore;
 
+use Illuminate\Log\Events\MessageLogged;
+use Illuminate\Queue\Events\JobFailed;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use YusufSaif\LaravelOpsCore\Collectors\ExceptionCollector;
+use YusufSaif\LaravelOpsCore\Collectors\FailedJobCollector;
+use YusufSaif\LaravelOpsCore\Console\PruneOpsHistoryCommand;
+use YusufSaif\LaravelOpsCore\Console\RecordSchedulerHeartbeatCommand;
+use YusufSaif\LaravelOpsCore\Console\RunHealthChecksCommand;
 use YusufSaif\LaravelOpsCore\Contracts\HealthCheck;
 use YusufSaif\LaravelOpsCore\Registry\HealthCheckRegistry;
+use YusufSaif\LaravelOpsCore\Repositories\CheckRunRepository;
 use YusufSaif\LaravelOpsCore\Runner\HealthCheckRunner;
 use YusufSaif\LaravelOpsCore\Support\MetadataRedactor;
 
@@ -22,6 +31,9 @@ final class LaravelOpsCoreServiceProvider extends ServiceProvider
         $this->app->singleton(MetadataRedactor::class);
         $this->app->singleton(HealthCheckRegistry::class);
         $this->app->singleton(HealthCheckRunner::class);
+        $this->app->singleton(CheckRunRepository::class);
+        $this->app->singleton(FailedJobCollector::class);
+        $this->app->singleton(ExceptionCollector::class);
     }
 
     public function boot(): void
@@ -29,6 +41,16 @@ final class LaravelOpsCoreServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__.'/../config/laravel-ops.php' => config_path('laravel-ops.php'),
         ], 'laravel-ops-config');
+
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([
+                RunHealthChecksCommand::class,
+                RecordSchedulerHeartbeatCommand::class,
+                PruneOpsHistoryCommand::class,
+            ]);
+        }
 
         if (config('laravel-ops.enabled', true)) {
             $registry = $this->app->make(HealthCheckRegistry::class);
@@ -40,6 +62,9 @@ final class LaravelOpsCoreServiceProvider extends ServiceProvider
 
                 $registry->register($instance);
             }
+
+            Event::listen(JobFailed::class, [FailedJobCollector::class, 'handle']);
+            Event::listen(MessageLogged::class, [ExceptionCollector::class, 'handle']);
         }
     }
 }

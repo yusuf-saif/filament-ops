@@ -20,8 +20,14 @@ return [
         // Register built-in and application-specific checks here.
     ],
 
-    'history' => [
-        'retention_days' => 30,
+    'collectors' => [
+        'failed_jobs' => env('LARAVEL_OPS_COLLECT_FAILED_JOBS', true),
+        'exceptions' => env('LARAVEL_OPS_COLLECT_EXCEPTIONS', true),
+    ],
+
+    'retention' => [
+        'check_runs_days' => env('LARAVEL_OPS_CHECK_RUNS_RETENTION_DAYS', 14),
+        'signals_days' => env('LARAVEL_OPS_SIGNALS_RETENTION_DAYS', 30),
     ],
 
     'incidents' => [

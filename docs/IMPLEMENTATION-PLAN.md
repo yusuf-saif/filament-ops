@@ -23,14 +23,14 @@
 
 ## Phase 2: Native checks
 
-- [ ] Database connectivity check.
-- [ ] Cache read/write check.
-- [ ] Storage availability and write check.
-- [ ] Queue backlog check with driver-aware capabilities.
-- [ ] Failed-job event collector.
-- [ ] Scheduler heartbeat command and stale-heartbeat check.
-- [ ] Exception event collector with redaction.
-- [ ] Persist check runs and implement retention pruning.
+- [x] Database connectivity check.
+- [x] Cache read/write check.
+- [x] Storage availability and write check.
+- [x] Queue backlog check with driver-aware capabilities.
+- [x] Failed-job event collector.
+- [x] Scheduler heartbeat command and stale-heartbeat check.
+- [x] Exception event collector with redaction.
+- [x] Persist check runs and implement retention pruning.
 
 ## Phase 3: Incident engine
 
