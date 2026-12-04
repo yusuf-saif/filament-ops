@@ -3,9 +3,17 @@
   "description": "Filament panel interface for Laravel Ops monitoring.",
   "type": "library",
   "license": "MIT",
+  "keywords": ["laravel", "filament", "monitoring", "health-checks", "incidents"],
+  "homepage": "https://github.com/yusuf-saif/filament-ops",
+  "authors": [
+    {
+      "name": "Saifur-Rahman Yusuf",
+      "role": "Maintainer"
+    }
+  ],
   "require": {
     "php": "^8.2",
-    "yusuf-saif/laravel-ops-core": "0.1.x-dev",
+    "yusuf-saif/laravel-ops-core": "^0.1",
     "filament/filament": "^4.0 || ^5.0"
   },
   "autoload": {
@@ -20,6 +28,6 @@
       ]
     }
   },
-  "minimum-stability": "dev",
+  "minimum-stability": "stable",
   "prefer-stable": true
 }

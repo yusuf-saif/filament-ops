@@ -3,6 +3,14 @@
   "description": "Framework-level monitoring engine for Filament Ops.",
   "type": "library",
   "license": "MIT",
+  "keywords": ["laravel", "monitoring", "health-checks", "incidents", "ops"],
+  "homepage": "https://github.com/yusuf-saif/filament-ops",
+  "authors": [
+    {
+      "name": "Saifur-Rahman Yusuf",
+      "role": "Maintainer"
+    }
+  ],
   "require": {
     "php": "^8.2",
     "illuminate/console": "^11.28 || ^12.0 || ^13.0",
