@@ -9,6 +9,12 @@
     "illuminate/contracts": "^11.28 || ^12.0 || ^13.0",
     "illuminate/support": "^11.28 || ^12.0 || ^13.0"
   },
+  "suggest": {
+    "spatie/laravel-health": "Import and run Spatie Health checks inside Laravel Ops",
+    "laravel/horizon": "Monitor Laravel Horizon supervisor and queue workload health",
+    "laravel/pulse": "Surface deep-links to Laravel Pulse dashboards",
+    "laravel/telescope": "Surface deep-links to Laravel Telescope diagnostic screens"
+  },
   "autoload": {
     "psr-4": {
       "YusufSaif\\LaravelOpsCore\\": "src/"

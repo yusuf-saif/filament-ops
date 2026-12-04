@@ -10,6 +10,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
 use YusufSaif\FilamentOps\FilamentOpsPlugin;
 use YusufSaif\FilamentOps\Resources\IncidentResource;
+use YusufSaif\LaravelOpsCore\Adapters\Telescope\TelescopeLinkResolver;
 use YusufSaif\LaravelOpsCore\Enums\IncidentStatus;
 use YusufSaif\LaravelOpsCore\Incidents\IncidentManager;
 use YusufSaif\LaravelOpsCore\Models\Incident;
@@ -21,6 +22,15 @@ final class ViewIncident extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('viewInTelescope')
+                ->label('View in Telescope')
+                ->icon('heroicon-o-magnifying-glass')
+                ->color('gray')
+                ->url(fn (Incident $record): ?string => app(TelescopeLinkResolver::class)->resolveForIncident($record))
+                ->openUrlInNewTab()
+                ->visible(fn (Incident $record): bool => FilamentOpsPlugin::get()->userCanViewTechnicalDetails()
+                    && app(TelescopeLinkResolver::class)->resolveForIncident($record) !== null),
+
             Action::make('acknowledge')
                 ->label('Acknowledge')
                 ->color('warning')

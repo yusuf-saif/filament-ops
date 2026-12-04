@@ -54,6 +54,23 @@ return [
         'notifiable_resolver' => null,
     ],
 
+    'integrations' => [
+        'spatie_health' => [
+            'enabled' => env('LARAVEL_OPS_SPATIE_HEALTH_ENABLED', true),
+        ],
+        'horizon' => [
+            'enabled' => env('LARAVEL_OPS_HORIZON_ENABLED', true),
+            'max_wait_seconds' => env('LARAVEL_OPS_HORIZON_MAX_WAIT', 60),
+        ],
+        'pulse' => [
+            'enabled' => env('LARAVEL_OPS_PULSE_ENABLED', true),
+            'url' => env('LARAVEL_OPS_PULSE_URL'),
+        ],
+        'telescope' => [
+            'enabled' => env('LARAVEL_OPS_TELESCOPE_ENABLED', true),
+        ],
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Central reporting (reserved for a future release)

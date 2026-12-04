@@ -14,6 +14,7 @@ use YusufSaif\FilamentOps\FilamentOpsPlugin;
 use YusufSaif\FilamentOps\Widgets\ActiveIncidentsWidget;
 use YusufSaif\FilamentOps\Widgets\LatestCheckRunsWidget;
 use YusufSaif\FilamentOps\Widgets\OpsHealthOverviewWidget;
+use YusufSaif\LaravelOpsCore\Adapters\Pulse\PulseLinkResolver;
 use YusufSaif\LaravelOpsCore\Incidents\IncidentManager;
 use YusufSaif\LaravelOpsCore\Repositories\CheckRunRepository;
 use YusufSaif\LaravelOpsCore\Runner\HealthCheckRunner;
@@ -45,7 +46,17 @@ final class SystemHealthPage extends Page
 
     protected function getHeaderActions(): array
     {
+        $pulseUrl = app(PulseLinkResolver::class)->resolveUrl();
+
         return [
+            Action::make('openPulse')
+                ->label('Open in Laravel Pulse')
+                ->icon('heroicon-o-chart-bar')
+                ->color('gray')
+                ->url($pulseUrl)
+                ->openUrlInNewTab()
+                ->visible(fn (): bool => $pulseUrl !== null && FilamentOpsPlugin::get()->userCanViewTechnicalDetails()),
+
             Action::make('runChecks')
                 ->label('Run Checks Now')
                 ->icon('heroicon-o-play')
